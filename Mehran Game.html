@@ -1,0 +1,294 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.2">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="en"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1">&lt;meta charset="utf-8" /&gt;</p>
+<p class="p1">&lt;meta name="viewport" content="width=device-width, initial-scale=1" /&gt;</p>
+<p class="p1">&lt;title&gt;Mehran 8-bit — Ghormeh &amp; Cola Zero&lt;/title&gt;</p>
+<p class="p1">&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>html, body { height:100%; margin:0; background:#1b1b1b; font-family: monospace; color:#eaeaea; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.wrap { display:flex; flex-direction:column; align-items:center; gap:10px; padding:16px; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>canvas { image-rendering: pixelated; image-rendering: crisp-edges; width: 720px; height: 480px; border:4px solid #333; background:#101018; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.ui { display:flex; gap:8px; flex-wrap:wrap; align-items:center; justify-content:center; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>button { padding:10px 14px; font-family: monospace; font-weight:700; border:0; cursor:pointer; box-shadow:0 0 0 3px #444 inset; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>button:active { transform: translateY(1px); }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.feed { background:#224c22; color:#b7ffb7; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.drink { background:#2b2b2b; color:#cfd3d6; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.action { background:#223e66; color:#c5e1ff; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.panel { display:flex; gap:14px; align-items:center; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.barwrap { width:200px; height:14px; background:#2a2a2a; box-shadow:0 0 0 2px #444 inset; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.bar { height:100%; background:#5ac85a; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.bar.thirst { background:#59a9ff; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.bar.mood { background:#ffd85a; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>small { opacity:.8 }</p>
+<p class="p1">&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p1">&lt;div class="wrap"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;canvas id="game" width="360" height="240" aria-label="8-bit Mehran canvas"&gt;&lt;/canvas&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="ui"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="panel"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span&gt;Hunger&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="barwrap"&gt;&lt;div id="hungerBar" class="bar" style="width:100%"&gt;&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="panel"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span&gt;Thirst&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="barwrap"&gt;&lt;div id="thirstBar" class="bar thirst" style="width:100%"&gt;&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="panel"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span&gt;Mood&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="barwrap"&gt;&lt;div id="moodBar" class="bar mood" style="width:60%"&gt;&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="ui"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;button class="feed" id="feedBtn"&gt;🍲 Feed Ghormeh Sabzi (F)&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;button class="drink" id="drinkBtn"&gt;🥤 Cola Zero (D)&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;button class="action" id="waveBtn"&gt;👋 Wave (W)&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;small&gt;Controls: F = Feed • D = Drink • W = Wave • ← → to nudge the chair&lt;/small&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;script&gt;</p>
+<p class="p1">/* 8-bit Mehran mini-sim — pure JS, single file */</p>
+<p class="p2"><br></p>
+<p class="p1">const canvas = document.getElementById('game');</p>
+<p class="p1">const ctx = canvas.getContext('2d');</p>
+<p class="p2"><br></p>
+<p class="p1">// World scale (each "pixel" block)</p>
+<p class="p1">const P = 4;</p>
+<p class="p2"><br></p>
+<p class="p1">// Game state</p>
+<p class="p1">const state = {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>t: 0,</p>
+<p class="p1"><span class="Apple-converted-space">  </span>hunger: 100, <span class="Apple-converted-space">  </span>// 0..100 (0 = starving)</p>
+<p class="p1"><span class="Apple-converted-space">  </span>thirst: 100, <span class="Apple-converted-space">  </span>// 0..100 (0 = parched)</p>
+<p class="p1"><span class="Apple-converted-space">  </span>mood: 60,<span class="Apple-converted-space">      </span>// 0..100</p>
+<p class="p1"><span class="Apple-converted-space">  </span>chairX: 0,</p>
+<p class="p1"><span class="Apple-converted-space">  </span>emotes: [],</p>
+<p class="p1"><span class="Apple-converted-space">  </span>items: [], <span class="Apple-converted-space">    </span>// moving food/drink items</p>
+<p class="p1">};</p>
+<p class="p2"><br></p>
+<p class="p1">// UI bars</p>
+<p class="p1">const hungerBar = document.getElementById('hungerBar');</p>
+<p class="p1">const thirstBar = document.getElementById('thirstBar');</p>
+<p class="p1">const moodBar <span class="Apple-converted-space">  </span>= document.getElementById('moodBar');</p>
+<p class="p2"><br></p>
+<p class="p1">// Helpers</p>
+<p class="p1">function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }</p>
+<p class="p1">function rand(a,b){ return a + Math.random()*(b-a); }</p>
+<p class="p2"><br></p>
+<p class="p1">// Draw helpers (8-bit blocks)</p>
+<p class="p1">function rect(x,y,w,h,color){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>ctx.fillStyle = color;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>ctx.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h));</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function pblock(px, py, w, h, color){ // pixel block in grid units</p>
+<p class="p1"><span class="Apple-converted-space">  </span>rect(px*P, py*P, w*P, h*P, color);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">// Scene: simple room, desk, monitor, character</p>
+<p class="p1">function drawRoom(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>// floor</p>
+<p class="p1"><span class="Apple-converted-space">  </span>rect(0, 200, canvas.width, 40, '#0d0d12');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>// wall gradient</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const g = ctx.createLinearGradient(0,0,0,200);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>g.addColorStop(0, '#161624');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>g.addColorStop(1, '#101018');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>rect(0,0,canvas.width,200,g);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// poster (8-bit “IRAN” flag vibe)</p>
+<p class="p1"><span class="Apple-converted-space">  </span>pblock(4,3,22,12,'#0f0f1a');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>pblock(5,4,20,3,'#2e7d32'); // green stripe</p>
+<p class="p1"><span class="Apple-converted-space">  </span>pblock(5,7,20,3,'#d32f2f'); // red stripe</p>
+<p class="p1"><span class="Apple-converted-space">  </span>pblock(14,6,2,2,'#e6e6e6'); // emblem pixel chunk</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// desk</p>
+<p class="p1"><span class="Apple-converted-space">  </span>pblock(44,36,38,6,'#3a2b1e');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>pblock(44,42,38,2,'#2e2218');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>// drawers</p>
+<p class="p1"><span class="Apple-converted-space">  </span>pblock(74,36,8,6,'#342518');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>pblock(75,37,6,1,'#2a1e14');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>pblock(75,39,6,1,'#2a1e14');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// monitor</p>
+<p class="p1"><span class="Apple-converted-space">  </span>pblock(50,24,14,9,'#0b0b0f');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>pblock(51,25,12,7,'#0d1620'); // screen</p>
+<p class="p1"><span class="Apple-converted-space">  </span>// fake “game” pixels</p>
+<p class="p1"><span class="Apple-converted-space">  </span>for(let i=0;i&lt;12;i++){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>for(let j=0;j&lt;7;j++){</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if((i+j+state.t/10|0)%3===0){</p>
+<p class="p1"><span class="Apple-converted-space">        </span>pblock(51+i,25+j,1,1,'#1f6fe0');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>pblock(56,33,2,1,'#0b0b0f'); // base</p>
+<p class="p1"><span class="Apple-converted-space">  </span>pblock(56,34,2,1,'#17171f');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// chair</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const cx = 24 + state.chairX;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>pblock(cx,40,8,2,'#2e2e2e'); // base bar</p>
+<p class="p1"><span class="Apple-converted-space">  </span>pblock(cx+1,34,6,6,'#3a3a3a'); // seat</p>
+<p class="p1"><span class="Apple-converted-space">  </span>pblock(cx+1,30,6,4,'#444'); // back</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function drawMehran(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>// Mehran sitting facing monitor</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const x = 26 + state.chairX; // align with chair</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const y = 32;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// legs (under desk)</p>
+<p class="p1"><span class="Apple-converted-space">  </span>pblock(x+1,y+7,2,2,'#2b2b2b');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>pblock(x+5,y+7,2,2,'#2b2b2b');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// torso</p>
+<p class="p1"><span class="Apple-converted-space">  </span>pblock(x+2,y+3,4,4,'#2a4f7a');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// head</p>
+<p class="p1"><span class="Apple-converted-space">  </span>pblock(x+3,y+1,3,2,'#d9b38c'); <span class="Apple-converted-space">    </span>// face</p>
+<p class="p1"><span class="Apple-converted-space">  </span>pblock(x+2,y,5,1,'#1c1c1c'); <span class="Apple-converted-space">      </span>// hair</p>
+<p class="p1"><span class="Apple-converted-space">  </span>pblock(x+4,y+1,1,1,'#000');<span class="Apple-converted-space">        </span>// eye</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// arm holding mouse</p>
+<p class="p1"><span class="Apple-converted-space">  </span>pblock(x+6,y+4,2,1,'#d9b38c'); <span class="Apple-converted-space">    </span>// forearm</p>
+<p class="p1"><span class="Apple-converted-space">  </span>pblock(63,36,1,1,'#888');<span class="Apple-converted-space">          </span>// mouse</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// little glow from monitor</p>
+<p class="p1"><span class="Apple-converted-space">  </span>rect(52*P, 26*P, 10*P, 6*P, 'rgba(60,120,200,0.05)');</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">// Items (food/drink) fly to Mehran and affect stats</p>
+<p class="p1">function spawnItem(kind){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const startX = 340, startY = 110 + rand(-20,20);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>state.items.push({</p>
+<p class="p1"><span class="Apple-converted-space">    </span>kind, x:startX, y:startY, vx: -1.2 - Math.random()*0.6, vy: 0,</p>
+<p class="p1"><span class="Apple-converted-space">    </span>ttl: 300</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p1"><span class="Apple-converted-space">  </span>// emote</p>
+<p class="p1"><span class="Apple-converted-space">  </span>state.emotes.push({x: (26+state.chairX+3)*P, y: 28*P, text: kind==='food'?'🍲':'🥤', ttl: 40});</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function drawItems(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>for(const it of state.items){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>it.x += it.vx; it.y += it.vy; it.ttl--;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(it.kind==='food'){</p>
+<p class="p1"><span class="Apple-converted-space">      </span>// Ghormeh Sabzi bowl: white bowl + green stew</p>
+<p class="p1"><span class="Apple-converted-space">      </span>rect(it.x, it.y, 26, 12, '#e5e5e5');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>rect(it.x+2, it.y+2, 22, 8, '#2a5c2a');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>// herb specks</p>
+<p class="p1"><span class="Apple-converted-space">      </span>ctx.fillStyle = '#204a20';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>for(let i=0;i&lt;8;i++){ ctx.fillRect(it.x+3+i*2, it.y+3+(i%2), 1, 1); }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>// Cola Zero can: black/grey stripes with “0”</p>
+<p class="p1"><span class="Apple-converted-space">      </span>rect(it.x, it.y, 10, 20, '#111');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>rect(it.x+2, it.y+2, 6, 16, '#2a2a2a');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>rect(it.x+4, it.y+7, 2, 6, '#cfcfcf'); // "0"</p>
+<p class="p1"><span class="Apple-converted-space">      </span>rect(it.x+1, it.y, 8, 2, '#ccc'); <span class="Apple-converted-space">    </span>// tab</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>// Collision with Mehran (simple box near mouth)</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const mouth = {x:(29+state.chairX)*P, y: (33)*P, r: 14};</p>
+<p class="p1"><span class="Apple-converted-space">  </span>state.items = state.items.filter(it=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const dx = it.x - mouth.x, dy = it.y - mouth.y;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const hit = (dx*dx + dy*dy) &lt; (mouth.r*mouth.r);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(hit){</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if(it.kind==='food'){</p>
+<p class="p1"><span class="Apple-converted-space">        </span>state.hunger = clamp(state.hunger + 18, 0, 100);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>state.mood = clamp(state.mood + 6, 0, 100);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>state.thirst = clamp(state.thirst + 22, 0, 100);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>state.mood = clamp(state.mood + 4, 0, 100);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>return !hit &amp;&amp; it.ttl&gt;0 &amp;&amp; it.x&gt;-40;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function drawDeskStuff(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>// keyboard</p>
+<p class="p1"><span class="Apple-converted-space">  </span>pblock(49,36,10,1,'#1f1f1f');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>pblock(49,37,10,1,'#2a2a2a');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>// tiny gamepad on desk</p>
+<p class="p1"><span class="Apple-converted-space">  </span>pblock(62,37,3,1,'#0b0b0b');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>pblock(62,38,3,1,'#1a1a1a');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>pblock(62,38,1,1,'#b11');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>pblock(64,38,1,1,'#11b');</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function drawEmotes(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>state.emotes.forEach(e=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>e.y -= 0.6; e.ttl--;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>ctx.font = '16px monospace';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>ctx.fillStyle = 'rgba(255,255,255,0.9)';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>ctx.fillText(e.text, e.x, e.y);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p1"><span class="Apple-converted-space">  </span>state.emotes = state.emotes.filter(e=&gt;e.ttl&gt;0);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function tick(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>state.t++;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// natural decay</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(state.t % 6 === 0){ state.hunger = clamp(state.hunger - 0.5, 0, 100); }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(state.t % 5 === 0){ state.thirst = clamp(state.thirst - 0.7, 0, 100); }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// mood follows needs</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const avg = (state.hunger + state.thirst)/2;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>state.mood += (avg - state.mood) * 0.01;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>state.mood = clamp(state.mood, 0, 100);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// draw</p>
+<p class="p1"><span class="Apple-converted-space">  </span>ctx.clearRect(0,0,canvas.width,canvas.height);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>drawRoom();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>drawDeskStuff();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>drawMehran();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>drawItems();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>drawEmotes();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// update UI bars</p>
+<p class="p1"><span class="Apple-converted-space">  </span>hungerBar.style.width = state.hunger + '%';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>thirstBar.style.width = state.thirst + '%';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>moodBar.style.width <span class="Apple-converted-space">  </span>= state.mood.toFixed(0) + '%';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>requestAnimationFrame(tick);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">// Controls</p>
+<p class="p1">document.getElementById('feedBtn').addEventListener('click', ()=&gt;spawnItem('food'));</p>
+<p class="p1">document.getElementById('drinkBtn').addEventListener('click', ()=&gt;spawnItem('drink'));</p>
+<p class="p1">document.getElementById('waveBtn').addEventListener('click', ()=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>state.emotes.push({x:(26+state.chairX+3)*P, y: 28*P, text:'👋', ttl: 40});</p>
+<p class="p1">});</p>
+<p class="p2"><br></p>
+<p class="p1">window.addEventListener('keydown', (e)=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(e.key==='f' || e.key==='F') spawnItem('food');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(e.key==='d' || e.key==='D') spawnItem('drink');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(e.key==='w' || e.key==='W') {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>state.emotes.push({x:(26+state.chairX+3)*P, y: 28*P, text:'👋', ttl: 40});</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(e.key==='ArrowLeft')<span class="Apple-converted-space">  </span>state.chairX = clamp(state.chairX - 1, -6, 6);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(e.key==='ArrowRight') state.chairX = clamp(state.chairX + 1, -6, 6);</p>
+<p class="p1">});</p>
+<p class="p2"><br></p>
+<p class="p1">// Start</p>
+<p class="p1">tick();</p>
+<p class="p1">&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
